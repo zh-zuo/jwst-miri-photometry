@@ -1,0 +1,23 @@
+{
+  "skill_name": "jwst-miri-photometry",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a JWST MIRI F1500W image at /path/to/jw_program_obs_mirimage_i2d.fits. The source is at RA=169.5452, Dec=48.0342. Please measure its flux using aperture photometry and tell me if it's detected.",
+      "expected_output": "Run aperture photometry at the given position, determine if SNR >= 3, and report either (a) flux ± uncertainty in µJy with SNR or (b) 3-sigma upper limit in µJy. Should use the MIRI F1500W aperture parameters and the annulus background subtraction method.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'm trying to see if a faint source is detected in a MIRI F770W image at /path/to/image_i2d.fits. The source is at RA=13.7843, Dec=1.2945. It's probably a non-detection so I need an upper limit if so.",
+      "expected_output": "Run photometry, find SNR < 3, and report a 3-sigma upper limit in µJy using the empty-aperture noise estimation method. Should explain the background noise level and aperture used.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I have a MIRI F2100W image (path: /path/to/target_i2d.fits). Source is at pixel coordinates x=623, y=441. Measure the aperture photometry — use the hardcoded calibration params since I don't have the apcorr file handy. Also make a diagnostic plot.",
+      "expected_output": "Use hardcoded MIRI F2100W parameters (EE=0.80, r~12 px from 2×FWHM), measure photometry at pixel (623,441), determine detection status, and save a diagnostic PNG showing the cutout with aperture/annulus overlaid.",
+      "files": []
+    }
+  ]
+}
